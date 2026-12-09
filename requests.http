@@ -1,0 +1,126 @@
+@host = http://localhost:8080
+@categoriaId = 1
+@chamadoId = 1
+
+### Cadastrar categoria -> 201
+POST {{host}}/categorias
+Content-Type: application/json
+
+{
+  "nome": "Equipamentos",
+  "descricao": "Problemas relacionados a computadores e periféricos"
+}
+
+### Categoria inválida -> 400
+POST {{host}}/categorias
+Content-Type: application/json
+
+{
+  "nome": "",
+  "descricao": ""
+}
+
+### Listar categorias -> 200
+GET {{host}}/categorias
+
+### Cadastrar chamado -> 201
+POST {{host}}/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Computador não liga",
+  "descricao": "O computador do laboratório não apresenta sinal de energia",
+  "local": "Laboratório 3",
+  "prioridade": "ALTA",
+  "categoriaId": {{categoriaId}}
+}
+
+### Categoria inexistente -> 404
+POST {{host}}/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Computador não liga",
+  "descricao": "Problema no equipamento",
+  "local": "Laboratório 3",
+  "prioridade": "ALTA",
+  "categoriaId": 999999
+}
+
+### Chamado com dados inválidos -> 400
+POST {{host}}/chamados
+Content-Type: application/json
+
+{
+  "titulo": "",
+  "descricao": "",
+  "local": "",
+  "prioridade": null,
+  "categoriaId": null
+}
+
+### Prioridade inválida -> 400
+POST {{host}}/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Teste",
+  "descricao": "Teste",
+  "local": "Bloco A",
+  "prioridade": "URGENTE",
+  "categoriaId": {{categoriaId}}
+}
+
+### Listar chamados -> 200
+GET {{host}}/chamados
+
+### Buscar chamado -> 200
+GET {{host}}/chamados/{{chamadoId}}
+
+### Chamado inexistente -> 404
+GET {{host}}/chamados/999999
+
+### Atualizar chamado -> 200
+PUT {{host}}/chamados/{{chamadoId}}
+Content-Type: application/json
+
+{
+  "titulo": "Computador não liga",
+  "descricao": "Foi identificado um problema na fonte de alimentação",
+  "local": "Laboratório 3",
+  "prioridade": "ALTA",
+  "status": "EM_ATENDIMENTO",
+  "categoriaId": {{categoriaId}}
+}
+
+### Atualizar chamado inexistente -> 404
+PUT {{host}}/chamados/999999
+Content-Type: application/json
+
+{
+  "titulo": "Teste",
+  "descricao": "Teste",
+  "local": "Bloco A",
+  "prioridade": "BAIXA",
+  "status": "ABERTO",
+  "categoriaId": {{categoriaId}}
+}
+
+### Atualizar com categoria inexistente -> 404
+PUT {{host}}/chamados/{{chamadoId}}
+Content-Type: application/json
+
+{
+  "titulo": "Teste",
+  "descricao": "Teste",
+  "local": "Bloco A",
+  "prioridade": "MEDIA",
+  "status": "EM_ATENDIMENTO",
+  "categoriaId": 999999
+}
+
+### Excluir chamado -> 204
+DELETE {{host}}/chamados/{{chamadoId}}
+
+### Excluir chamado inexistente -> 404
+DELETE {{host}}/chamados/999999
